@@ -1,0 +1,12 @@
+{
+  "name": "timezone-test",
+  "version": "1.0.0",
+  "description": "Runs your tests in other time zones and on difficult days, and shows what breaks",
+  "type": "module",
+  "bin": { "timezone-test": "travel.mjs" },
+  "files": ["travel.mjs", "clock.cjs"],
+  "engines": { "node": ">=22" },
+  "repository": "github:anasbalochh/timezone-test-action",
+  "license": "MIT",
+  "scripts": { "test": "node --test test/*.test.mjs" }
+}

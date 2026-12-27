@@ -1,0 +1,37 @@
+name: Test in other time zones and on difficult days
+description: Runs your tests in other time zones, on 31 January, 29 February and when the clocks change, and shows what breaks.
+author: Muhammad Anas
+branding:
+  icon: clock
+  color: orange
+inputs:
+  run:
+    description: The command that runs your tests
+    default: npm test
+  only:
+    description: zones or days. Empty runs both
+    default: ''
+  zones:
+    description: Your own time zones, such as "Europe/Berlin, Asia/Karachi"
+    default: ''
+  parallel:
+    description: How many runs at the same time. Raise it if your tests don't share files, a port or a database
+    default: '1'
+  timeout:
+    description: Seconds for each run
+    default: '600'
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        TIMEZONE_TEST_RUN: ${{ inputs.run }}
+        ONLY: ${{ inputs.only }}
+        ZONES: ${{ inputs.zones }}
+        PARALLEL: ${{ inputs.parallel }}
+        SECONDS_EACH: ${{ inputs.timeout }}
+      run: |
+        args=(--parallel "$PARALLEL" --timeout "$SECONDS_EACH")
+        if [ -n "$ONLY" ]; then args+=(--only "$ONLY"); fi
+        if [ -n "$ZONES" ]; then args+=(--zones "$ZONES"); fi
+        node "$GITHUB_ACTION_PATH/travel.mjs" "${args[@]}"
